@@ -37,9 +37,9 @@ env/
 *~
 
 # Data Files
-# Sadece Excel dosyalarını ignore et, CSV'yi değil
-data/*.xlsx
-data/*.xls
+# Ignore everything in data/ except the main CSV dataset
+data/*
+!data/5 Essential Words For Post-Stroke Patient EEG Dataset.csv
 
 # Old System Backup
 old_system/

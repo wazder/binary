@@ -1,15 +1,19 @@
-# EEG Sınıflandırma Sistemi - Python Bağımlılıkları
-# MacBook M2 Air 8GB RAM için optimize edilmiştir
+# EEG Classification System - Python Dependencies
+# Optimized for MacBook M2 Air 8GB RAM
 
-# Temel Veri İşleme
+# Core Data Processing
 numpy>=1.21.0,<2.0.0
 pandas>=1.3.0,<2.0.0
 
-# Makine Öğrenmesi
+# Machine Learning
 scikit-learn>=1.0.0,<2.0.0
+imbalanced-learn>=0.9.0  # For SMOTE
 
-# Opsiyonel: Daha iyi performans için
-# joblib>=1.0.0  # Paralel işleme (scikit-learn ile gelir)
+# Excel Export
+openpyxl>=3.0.0
 
-# Not: TensorFlow/PyTorch gibi ağır kütüphaneler dahil edilmemiştir
-# 8GB RAM için optimal performans sağlamak amacıyla minimal bağımlılık kullanılmıştır
+# Optional: Better performance
+# joblib>=1.0.0  # Parallel processing (included with scikit-learn)
+
+# Note: Heavy libraries like TensorFlow/PyTorch are not included
+# Minimal dependencies for optimal performance on 8GB RAM
