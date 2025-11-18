@@ -247,7 +247,7 @@ def main():
         # Tüm dataset
         results = predict_batch(
             model, scaler, label_to_class, class_to_label,
-            '5 Essential Words For Post-Stroke Patient EEG Dataset.csv'
+            'data/5 Essential Words For Post-Stroke Patient EEG Dataset.csv'
         )
     
     elif choice == '2':
@@ -255,7 +255,7 @@ def main():
         n = int(input("Kaç kayıt test edilsin? "))
         results = predict_batch(
             model, scaler, label_to_class, class_to_label,
-            '5 Essential Words For Post-Stroke Patient EEG Dataset.csv',
+            'data/5 Essential Words For Post-Stroke Patient EEG Dataset.csv',
             limit=n
         )
     

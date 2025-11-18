@@ -258,7 +258,7 @@ def main():
     print("="*80)
     
     # Veriyi yükle
-    csv_file = '5 Essential Words For Post-Stroke Patient EEG Dataset.csv'
+    csv_file = 'data/5 Essential Words For Post-Stroke Patient EEG Dataset.csv'
     X, y, label_to_class, class_to_label = load_and_parse_data(csv_file)
     
     # Feature engineering

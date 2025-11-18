@@ -11,6 +11,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils.dataframe import dataframe_to_rows
 import sys
+from datetime import datetime
 
 def extract_features(eeg_signal):
     """EEG sinyalinden feature çıkar"""
@@ -63,7 +64,7 @@ def create_excel_report(limit=None):
     
     # Dataset yükle
     print("\n📂 Dataset yükleniyor...")
-    df = pd.read_csv('5 Essential Words For Post-Stroke Patient EEG Dataset.csv', header=None)
+    df = pd.read_csv('data/5 Essential Words For Post-Stroke Patient EEG Dataset.csv', header=None)
     df.columns = ['eeg_data', 'label_str', 'label_array']
     
     if limit:
@@ -102,12 +103,20 @@ def create_excel_report(limit=None):
             # EEG istatistikleri
             eeg_arr = np.array(eeg_values)
             
-            results.append({
+            # En benzer sınıfı bul (en yüksek ikinci olasılık)
+            probs_sorted = sorted(enumerate(probabilities), key=lambda x: x[1], reverse=True)
+            second_best_class = probs_sorted[1][0]
+            second_best_prob = probs_sorted[1][1] * 100
+            
+            # Sonuç dictionary'si oluştur
+            result_dict = {
                 'Kayıt No': idx,
                 'Ground Truth': ground_truth,
                 'Tahmin': prediction,
                 'Doğru/Yanlış': '✓ DOĞRU' if is_correct else '✗ YANLIŞ',
                 'Güven (%)': round(confidence, 2),
+                'En Benzer Sınıf': second_best_class,
+                'Benzerlik (%)': round(second_best_prob, 2),
                 'Sınıf 0 (%)': round(probabilities[0] * 100, 2),
                 'Sınıf 1 (%)': round(probabilities[1] * 100, 2),
                 'Sınıf 2 (%)': round(probabilities[2] * 100, 2),
@@ -119,7 +128,13 @@ def create_excel_report(limit=None):
                 'EEG Max': int(eeg_arr.max()),
                 'EEG Median': round(np.median(eeg_arr), 2),
                 'Label String': row['label_str']
-            })
+            }
+            
+            # 512 EEG değerini ekle
+            for i, val in enumerate(eeg_values):
+                result_dict[f'EEG_{i+1}'] = val
+            
+            results.append(result_dict)
             
             if (idx + 1) % 1000 == 0:
                 print(f"   {idx + 1} kayıt işlendi...")
@@ -169,6 +184,11 @@ def create_excel_report(limit=None):
                 if c_idx in [2, 3]:  # Ground Truth ve Tahmin
                     if ws1.cell(row=r_idx, column=2).value == ws1.cell(row=r_idx, column=3).value:
                         cell.fill = PatternFill(start_color="E2EFDA", end_color="E2EFDA", fill_type="solid")
+                
+                # En Benzer Sınıf renklendirme (turuncu/sarı)
+                if c_idx == 6:  # En Benzer Sınıf sütunu
+                    cell.fill = PatternFill(start_color="FFE699", end_color="FFE699", fill_type="solid")
+                    cell.font = Font(color="7F6000", bold=True)
     
     # Sütun genişlikleri
     ws1.column_dimensions['A'].width = 12
@@ -310,8 +330,9 @@ def create_excel_report(limit=None):
         ws4.cell(row=3, column=1, value='Tebrikler! Hiç yanlış tahmin yok! 🎉')
         ws4.cell(row=3, column=1).font = Font(bold=True, size=12, color="006100")
     
-    # Dosyayı kaydet
-    filename = 'EEG_Tahmin_Raporu.xlsx'
+    # Dosyayı tarih-saat ile kaydet
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filename = f'data/EEG_Tahmin_Raporu_{timestamp}.xlsx'
     wb.save(filename)
     
     print(f"✓ Excel dosyası oluşturuldu: {filename}")

@@ -16,7 +16,7 @@ def main():
     
     # Dataset yükle
     print("\n📂 Dataset yükleniyor...")
-    df = pd.read_csv('5 Essential Words For Post-Stroke Patient EEG Dataset.csv', header=None)
+    df = pd.read_csv('data/5 Essential Words For Post-Stroke Patient EEG Dataset.csv', header=None)
     df.columns = ['eeg_data', 'label_str', 'label_array']
     
     print(f"✓ {len(df)} kayıt yüklendi")

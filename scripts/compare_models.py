@@ -33,7 +33,7 @@ def load_data():
     """Dataset'i yükle ve parse et"""
     print("📂 Dataset yükleniyor...")
     
-    df = pd.read_csv('5 Essential Words For Post-Stroke Patient EEG Dataset.csv', header=None)
+    df = pd.read_csv('data/5 Essential Words For Post-Stroke Patient EEG Dataset.csv', header=None)
     df.columns = ['eeg_data', 'label_str', 'label_array']
     
     unique_labels = df['label_str'].unique()
