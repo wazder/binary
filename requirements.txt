@@ -1,0 +1,15 @@
+# EEG Sınıflandırma Sistemi - Python Bağımlılıkları
+# MacBook M2 Air 8GB RAM için optimize edilmiştir
+
+# Temel Veri İşleme
+numpy>=1.21.0,<2.0.0
+pandas>=1.3.0,<2.0.0
+
+# Makine Öğrenmesi
+scikit-learn>=1.0.0,<2.0.0
+
+# Opsiyonel: Daha iyi performans için
+# joblib>=1.0.0  # Paralel işleme (scikit-learn ile gelir)
+
+# Not: TensorFlow/PyTorch gibi ağır kütüphaneler dahil edilmemiştir
+# 8GB RAM için optimal performans sağlamak amacıyla minimal bağımlılık kullanılmıştır
